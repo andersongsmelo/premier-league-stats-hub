@@ -32,34 +32,66 @@ export default function StandingsTable({ teams }: StandingsTableProps) {
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-200 text-sm">
-          {teams.map((team) => (
-            <tr key={team.id} className="hover:bg-slate-50 transition-colors">
-              <td className="py-3 px-4 font-semibold">{team.position}</td>
-              <td className="py-3 px-4 font-medium text-slate-900">
-                {team.name}
-              </td>
-              <td className="py-3 px-4 text-center">{team.played}</td>
-              <td className="py-3 px-4 text-center">{team.won}</td>
-              <td className="py-3 px-4 text-center">{team.drawn}</td>
-              <td className="py-3 px-4 text-center">{team.lost}</td>
-              <td className="py-3 px-4 text-center">
-                {team.goalDifference > 0
-                  ? `+${team.goalDifference}`
-                  : team.goalDifference}
-              </td>
-              <td className="py-3 px-4 text-center font-bold text-purple-700">
-                {team.points}
-              </td>
-              <td className="py-3 px-4 text-right">
-                <Link
-                  href={`/teams/${team.id}`}
-                  className="text-xs font-semibold text-purple-600 hover:underline"
+          {teams.map((team) => {
+            const isLeader = team.position === 1;
+
+            return (
+              <tr
+                key={team.id}
+                className={`transition-colors ${
+                  isLeader
+                    ? "bg-purple-50/70 hover:bg-purple-100/70"
+                    : "hover:bg-slate-50"
+                }`}
+              >
+                <td className="py-3 px-4 font-semibold">
+                  <span
+                    className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs ${
+                      isLeader
+                        ? "bg-purple-700 text-white font-bold"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {team.position}
+                  </span>
+                </td>
+                <td className="py-3 px-4 font-medium text-slate-900">
+                  {team.name}
+                  {isLeader && (
+                    <span className="ml-2 text-[11px] font-semibold uppercase px-2 py-0.5 rounded bg-purple-100 text-purple-800">
+                      Leader
+                    </span>
+                  )}
+                </td>
+                <td className="py-3 px-4 text-center">{team.played}</td>
+                <td className="py-3 px-4 text-center">{team.won}</td>
+                <td className="py-3 px-4 text-center">{team.drawn}</td>
+                <td className="py-3 px-4 text-center">{team.lost}</td>
+                <td
+                  className={`py-3 px-4 text-center font-medium ${
+                    team.goalDifference >= 0
+                      ? "text-emerald-700"
+                      : "text-rose-600"
+                  }`}
                 >
-                  View &rarr;
-                </Link>
-              </td>
-            </tr>
-          ))}
+                  {team.goalDifference > 0
+                    ? `+${team.goalDifference}`
+                    : team.goalDifference}
+                </td>
+                <td className="py-3 px-4 text-center font-bold text-purple-700">
+                  {team.points}
+                </td>
+                <td className="py-3 px-4 text-right">
+                  <Link
+                    href={`/teams/${team.id}`}
+                    className="text-xs font-semibold text-purple-600 hover:underline"
+                  >
+                    View &rarr;
+                  </Link>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
