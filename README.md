@@ -17,12 +17,22 @@ This phase establishes the foundational project structure, component hierarchy, 
 
 This phase evolves the application with a dedicated service layer, dynamic filtering and sorting, conditional Tailwind styling, and compound component composition.
 
-### Implemented Structure & Features
+### Routes
 
-- **Data & API Layer (`services/footballService.ts`):** Asynchronous data functions (`fetchLeagueStandings` and `fetchTeamDetails`) structured to swap in live football API endpoints in Phase 3 without changing UI components.
-- **Dynamic State & Filtering (`pages/index.tsx`, `SearchBar`):** Real-time club filtering by name, live result counter, dynamic sorting by league position or points (`Sort: Pos` / `Sort: Pts`), and state reset.
-- **Conditional Styling & Theming (`SearchBar`, `StandingsTable`, `ClubStatsCard`):** State-driven Tailwind classes highlighting active sort controls, the 1st-place leader row and badge, positive/negative goal difference (`GD`), and followed club status.
-- **Component Composition (`components/ClubStatsCard.tsx`, `pages/teams/[id].tsx`):** Compound component (`ClubStatsCard.Header`, `ClubStatsCard.FollowButton`, `ClubStatsCard.Metrics`) sharing club data and favorite toggle state via React Context.
+- `/` (`pages/index.tsx`): Main standings dashboard with search, sorting, result counter, and conditional table highlights.
+- `/teams/[id]` (`pages/teams/[id].tsx`): Dynamic club details route displaying season statistics and a follow/favorite toggle.
+
+### Components & Services
+
+- `SearchBar` (`components/SearchBar.tsx`): Controlled filter input, live result counter, sort mode buttons (`Sort: Pos` / `Sort: Pts`) with conditional active styling, and reset action.
+- `StandingsTable` (`components/StandingsTable.tsx`): Standings table with conditional styling for the 1st-place leader (`Leader` badge and row highlight) and positive/negative goal difference (`GD`).
+- `ClubStatsCard` (`components/ClubStatsCard.tsx`): Compound component (`ClubStatsCard.Header`, `ClubStatsCard.FollowButton`, `ClubStatsCard.Metrics`) sharing club data and follow state via React Context.
+- `footballService` (`services/footballService.ts`): Asynchronous data layer (`fetchLeagueStandings`, `fetchTeamDetails`) prepared to swap in live football API endpoints in Phase 3.
+
+### State Management & Styling
+
+- **State Management:** Lifted state on the home page (`teams`, `searchQuery`, `sortBy`) drives real-time filtering and sorting, while local state and React Context on `/teams/[id]` manage club details and the followed state (`isFavorite`).
+- **Conditional Styling:** Responsive Tailwind CSS classes adapt dynamically based on active sort mode, rank position, goal difference sign, and club follow status.
 
 ## Getting Started
 
