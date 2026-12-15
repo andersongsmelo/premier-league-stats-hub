@@ -1,17 +1,41 @@
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+  type ComponentType,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
-import { Team } from "../../data/mockTeams";
-import { fetchTeamDetails } from "../../services/footballService";
 import dynamic from "next/dynamic";
+import type { Team } from "../../data/mockTeams";
+import { fetchTeamDetails } from "../../services/footballService";
 
-const ClubStatsCard = dynamic(() => import("../../components/ClubStatsCard"), {
-  loading: () => (
-    <div className="bg-white rounded-lg border border-slate-200 p-6 text-center text-slate-500 text-sm">
-      Loading club card...
-    </div>
-  ),
-});
+interface ClubStatsCardComponent {
+  (props: {
+    team: Team;
+    isFavorite: boolean;
+    onToggleFavorite: () => void;
+    children: ReactNode;
+  }): ReactElement;
+  Header: ComponentType;
+  FollowButton: ComponentType;
+  Metrics: ComponentType;
+}
+
+const ClubStatsCard = dynamic(
+  () =>
+    import("../../components/ClubStatsCard").then(
+      (mod) => mod.default as unknown as ClubStatsCardComponent,
+    ),
+  {
+    loading: () => (
+      <div className="bg-white rounded-lg border border-slate-200 p-6 text-center text-slate-500 text-sm">
+        Loading club card...
+      </div>
+    ),
+  },
+) as ClubStatsCardComponent;
 
 // Dynamic route displaying club details and an interactive favorite toggle
 export default function TeamDetailsPage() {
