@@ -20,7 +20,7 @@ const faqItems: FaqItem[] = [
   {
     question: "Where will the live match data come from?",
     answer:
-      "In Phase 2, this dashboard will connect to a public Football REST API using asynchronous fetch calls.",
+      "Standings and club statistics are served dynamically through the Next.js /api/standings endpoint using asynchronous fetch calls across all 20 Premier League clubs.",
   },
 ];
 

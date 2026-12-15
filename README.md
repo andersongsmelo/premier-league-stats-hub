@@ -34,6 +34,20 @@ This phase evolves the application with a dedicated service layer, dynamic filte
 - **State Management:** Lifted state on the home page (`teams`, `searchQuery`, `sortBy`) drives real-time filtering and sorting, while local state and React Context on `/teams/[id]` manage club details and the followed state (`isFavorite`).
 - **Conditional Styling:** Responsive Tailwind CSS classes adapt dynamically based on active sort mode, rank position, goal difference sign, and club follow status.
 
+## Phase 3 Overview
+
+This phase focuses on performance optimization, data completeness, and code maintainability.
+
+### Performance & Routing
+
+- **Dynamic Imports (`next/dynamic`):** Lazy-loads `StandingsTable` on `/` (`pages/index.tsx`) and `ClubStatsCard` on `/teams/[id]` (`pages/teams/[id].tsx`) with loading fallbacks.
+- **Compound Component Typing:** Explicitly types `ClubStatsCard` subcomponents (`Header`, `FollowButton`, `Metrics`) when loaded dynamically in TypeScript.
+
+### Data & UI Refinements
+
+- **20-Club Dataset & API Route:** Expands `data/mockTeams.ts` to all 20 Premier League clubs and serves data through `pages/api/standings.ts` consumed via `fetch()` in `services/footballService.ts`.
+- **Standings Table Polish:** Highlights relegation-zone positions (`position >= 18`) and styles zero goal difference (`GD === 0`) neutrally alongside leader and positive/negative GD highlights.
+
 ## Getting Started
 
 Install dependencies and run the development server:
