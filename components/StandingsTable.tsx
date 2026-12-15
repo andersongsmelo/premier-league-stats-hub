@@ -34,6 +34,7 @@ export default function StandingsTable({ teams }: StandingsTableProps) {
         <tbody className="divide-y divide-slate-200 text-sm">
           {teams.map((team) => {
             const isLeader = team.position === 1;
+            const isRelegation = team.position >= 18;
 
             return (
               <tr
@@ -41,7 +42,9 @@ export default function StandingsTable({ teams }: StandingsTableProps) {
                 className={`transition-colors ${
                   isLeader
                     ? "bg-purple-50/70 hover:bg-purple-100/70"
-                    : "hover:bg-slate-50"
+                    : isRelegation
+                      ? "bg-rose-50/40 hover:bg-rose-50/80"
+                      : "hover:bg-slate-50"
                 }`}
               >
                 <td className="py-3 px-4 font-semibold">
@@ -69,9 +72,11 @@ export default function StandingsTable({ teams }: StandingsTableProps) {
                 <td className="py-3 px-4 text-center">{team.lost}</td>
                 <td
                   className={`py-3 px-4 text-center font-medium ${
-                    team.goalDifference >= 0
+                    team.goalDifference > 0
                       ? "text-emerald-700"
-                      : "text-rose-600"
+                      : team.goalDifference < 0
+                        ? "text-rose-600"
+                        : "text-slate-600"
                   }`}
                 >
                   {team.goalDifference > 0
