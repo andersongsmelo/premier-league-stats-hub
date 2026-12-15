@@ -3,7 +3,15 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import { Team } from "../../data/mockTeams";
 import { fetchTeamDetails } from "../../services/footballService";
-import ClubStatsCard from "../../components/ClubStatsCard";
+import dynamic from "next/dynamic";
+
+const ClubStatsCard = dynamic(() => import("../../components/ClubStatsCard"), {
+  loading: () => (
+    <div className="bg-white rounded-lg border border-slate-200 p-6 text-center text-slate-500 text-sm">
+      Loading club card...
+    </div>
+  ),
+});
 
 // Dynamic route displaying club details and an interactive favorite toggle
 export default function TeamDetailsPage() {
