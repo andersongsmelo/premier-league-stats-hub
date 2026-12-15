@@ -2,22 +2,37 @@ import { useEffect, useState } from "react";
 import { Team } from "../data/mockTeams";
 import { fetchLeagueStandings } from "../services/footballService";
 import SearchBar from "../components/SearchBar";
-import StandingsTable from "../components/StandingsTable";
+import dynamic from "next/dynamic";
+
+const StandingsTable = dynamic(() => import("../components/StandingsTable"), {
+  loading: () => (
+    <div className="bg-white rounded-lg border border-slate-200 p-6 text-center text-slate-500 text-sm">
+      Loading standings table...
+    </div>
+  ),
+});
 
 // Home Dashboard demonstrating lifted state shared between SearchBar and StandingsTable
 export default function HomePage() {
   const [teams, setTeams] = useState<Team[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<"position" | "points">("position");
 
   useEffect(() => {
     let active = true;
 
-    fetchLeagueStandings().then((data) => {
-      if (active) {
-        setTeams(data);
-      }
-    });
+    fetchLeagueStandings()
+      .then((data) => {
+        if (active) {
+          setTeams(data);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setIsLoading(false);
+        }
+      });
 
     return () => {
       active = false;
@@ -64,7 +79,13 @@ export default function HomePage() {
       />
 
       {/* StandingsTable receives filtered results via props */}
-      <StandingsTable teams={visibleTeams} />
+      {isLoading ? (
+        <div className="bg-white rounded-lg border border-slate-200 p-6 text-center text-slate-500 text-sm">
+          Loading standings...
+        </div>
+      ) : (
+        <StandingsTable teams={visibleTeams} />
+      )}
     </div>
   );
 }
